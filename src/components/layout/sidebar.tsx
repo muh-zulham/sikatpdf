@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { PanelLeftClose, PanelLeftOpen, ShieldCheck, Search, X, BookOpen, GraduationCap } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen, Search, X, BookOpen, GraduationCap } from "lucide-react";
 import { tools } from "@/config/tools";
 import { ToolDefinition } from "@/types";
 import { cn } from "@/lib/utils";
@@ -61,7 +61,7 @@ export function Sidebar({ isCollapsed, setIsCollapsed }: SidebarProps) {
               SikatPDF
             </span>
             <span className="text-[10px] font-mono text-[var(--kp-text-muted)] leading-none">
-              100 Tools Suite
+              {tools.length} Tools Suite
             </span>
           </div>
         </Link>
@@ -87,7 +87,7 @@ export function Sidebar({ isCollapsed, setIsCollapsed }: SidebarProps) {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter 100 tools..."
+              placeholder={`Filter ${tools.length} tools...`}
               className="w-full h-7 pl-7 pr-7 text-[12px] bg-[var(--kp-surface)] border border-[var(--kp-border)]/80 rounded outline-none focus:border-[var(--kp-accent)] placeholder:text-[var(--kp-text-muted)] font-sans"
             />
             {searchQuery && (
@@ -101,7 +101,7 @@ export function Sidebar({ isCollapsed, setIsCollapsed }: SidebarProps) {
           </div>
           {searchQuery && (
             <div className="mt-1 px-1 flex items-center justify-between text-[10px] text-[var(--kp-text-muted)] font-mono">
-              <span>Showing {totalFilteredCount} of 100 tools</span>
+              <span>Showing {totalFilteredCount} of {tools.length} tools</span>
             </div>
           )}
         </div>

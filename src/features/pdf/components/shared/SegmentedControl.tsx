@@ -26,12 +26,12 @@ export function SegmentedControl<T extends string | number>({
   return (
     <div>
       {label && (
-        <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+        <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--kp-text-secondary)] mb-1.5">
           {label}
         </span>
       )}
       <div
-        className="inline-flex flex-wrap gap-0.5 p-0.5 bg-slate-100 border border-slate-200/80 rounded-md"
+        className="inline-flex flex-wrap gap-0.5 p-0.5 bg-[var(--kp-bg-alt)] border border-[var(--kp-border)] rounded-md"
         role="group"
         aria-label={label}
       >
@@ -45,8 +45,8 @@ export function SegmentedControl<T extends string | number>({
               aria-pressed={selected}
               className={`inline-flex items-center gap-1.5 ${padding} font-medium rounded transition-all ${
                 selected
-                  ? "bg-white text-slate-900 font-semibold shadow-2xs border border-slate-200/60"
-                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/50"
+                  ? "bg-[var(--kp-surface)] text-[var(--kp-accent)] font-semibold shadow-2xs border border-[var(--kp-accent-border)]"
+                  : "text-[var(--kp-text-secondary)] hover:text-[var(--kp-text-primary)] hover:bg-[var(--kp-border)]/50"
               }`}
             >
               {option.icon}

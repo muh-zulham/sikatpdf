@@ -14,7 +14,7 @@ export function DocsLayout({ children }: DocsLayoutProps) {
   const [searchOpen, setSearchOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 antialiased">
+    <div className="docs-theme min-h-screen flex flex-col bg-white text-slate-900 antialiased">
       <DocsHeader
         onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}

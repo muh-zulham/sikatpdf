@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, Search, ShieldCheck, ChevronRight, Command, X, BookOpen } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
 import { tools } from "@/config/tools";
 import { toolVariants } from "@/config/tool-variants";
 

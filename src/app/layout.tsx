@@ -3,8 +3,28 @@ import { Inter } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 import { PWARegister } from "@/components/pwa-register";
+import { LanguageProvider } from "@/i18n/language-provider";
+import { ThemeProvider } from "@/theme/theme-provider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+
+const themeInitializationScript = `
+  (() => {
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    let storedTheme = null;
+
+    try {
+      storedTheme = window.localStorage.getItem("theme");
+    } catch {
+      // Fall back to the operating system preference.
+    }
+
+    const shouldUseDark =
+      storedTheme === "dark" || (storedTheme === null && prefersDark);
+
+    document.documentElement.classList.toggle("dark", shouldUseDark);
+  })();
+`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -108,8 +128,12 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script
+          id="theme-initialization"
+          dangerouslySetInnerHTML={{ __html: themeInitializationScript }}
+        />
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#0B1F3A" />
         
@@ -131,23 +155,13 @@ export default function RootLayout({
         />
       </head>
       <body className={`${inter.className} antialiased`}>
-        {children}
+        <ThemeProvider>
+          <LanguageProvider locale="en">{children}</LanguageProvider>
+        </ThemeProvider>
         
 
         
       
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              if ('serviceWorker' in navigator) {
-                window.addEventListener('load', function() {
-                  navigator.serviceWorker.register('/sw.js');
-                });
-              }
-            `,
-          }}
-        />
-
         <PWARegister />
       </body>
     </html>

@@ -19,7 +19,7 @@ export function FinalCta() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
         <Reveal>
                     <h2 className="kp-heading text-(--kp-text) mb-3">Ready to fix that PDF?</h2>
-          <p className="text-(--kp-text-muted) text-lg mb-10">100 tools. One simple toolbox.</p>
+          <p className="text-(--kp-text-muted) text-lg mb-10">Find the right PDF tool for the job.</p>
           <a href="#tools" className="kp-btn-primary group px-8! py-3.5!">
             Explore All PDF Tools
             <ArrowRight

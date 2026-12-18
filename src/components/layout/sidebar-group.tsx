@@ -20,10 +20,10 @@ export function SidebarGroup({ title, tools, isCollapsed, onNavigate }: SidebarG
     <div className="px-2.5">
       {!isCollapsed && (
         <div className="mb-2 px-2.5 flex items-center justify-between">
-          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--kp-text-muted)]">
             {title}
           </h3>
-          <span className="text-[10px] font-mono text-slate-400">{tools.length}</span>
+          <span className="text-[10px] font-mono text-[var(--kp-text-muted)]">{tools.length}</span>
         </div>
       )}
       <div className="space-y-0.5">
@@ -43,8 +43,8 @@ export function SidebarGroup({ title, tools, isCollapsed, onNavigate }: SidebarG
               className={cn(
                 "group flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors relative",
                 isActive
-                  ? "bg-slate-900 text-white shadow-2xs font-semibold"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
+                  ? "bg-[var(--kp-accent-soft)] text-[var(--kp-accent)] border border-[var(--kp-accent-border)] shadow-2xs font-semibold"
+                  : "text-[var(--kp-text-secondary)] hover:bg-[var(--kp-surface)] hover:text-[var(--kp-text-primary)]",
                 isCollapsed && "justify-center px-0 py-2"
               )}
             >
@@ -54,7 +54,9 @@ export function SidebarGroup({ title, tools, isCollapsed, onNavigate }: SidebarG
                   strokeWidth={isActive ? 2 : 1.75}
                   className={cn(
                     "shrink-0 transition-colors",
-                    isActive ? "text-white" : "text-slate-400 group-hover:text-slate-700"
+                    isActive
+                      ? "text-[var(--kp-accent)]"
+                      : "text-[var(--kp-text-muted)] group-hover:text-[var(--kp-text-primary)]"
                   )}
                 />
               )}
@@ -62,7 +64,7 @@ export function SidebarGroup({ title, tools, isCollapsed, onNavigate }: SidebarG
                 <div className="flex-1 flex items-center justify-between min-w-0">
                   <span className="truncate">{tool.name}</span>
                   {isPlanned && (
-                    <span className="text-[10px] font-medium px-1.5 py-0.2 rounded bg-slate-100 text-slate-400 group-hover:bg-slate-200/60 transition-colors shrink-0 ml-1">
+                    <span className="text-[10px] font-medium px-1.5 py-0.2 rounded bg-[var(--kp-bg-alt)] text-[var(--kp-text-muted)] group-hover:bg-[var(--kp-border)] transition-colors shrink-0 ml-1">
                       Soon
                     </span>
                   )}

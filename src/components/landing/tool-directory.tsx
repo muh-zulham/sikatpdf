@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState, type RefObject } from "react";
+import Link from "next/link";
 import { Search, X } from "lucide-react";
 import {
   LANDING_CATEGORIES,
@@ -18,7 +19,9 @@ const FILTER_OPTIONS: { id: LandingToolCategoryId | "all"; label: string }[] = [
 ];
 
 interface ToolDirectoryProps {
-  searchInputRef?: React.RefObject<HTMLInputElement | null>;
+  query: string;
+  onQueryChange: (value: string) => void;
+  searchInputRef: RefObject<HTMLInputElement | null>;
 }
 
 function CategorySection({
@@ -52,12 +55,8 @@ function CategorySection({
   );
 }
 
-export function ToolDirectory({ searchInputRef }: ToolDirectoryProps) {
-  const [query, setQuery] = useState("");
+export function ToolDirectory({ query, onQueryChange, searchInputRef }: ToolDirectoryProps) {
   const [categoryFilter, setCategoryFilter] = useState<LandingToolCategoryId | "all">("all");
-  const [searchFocused, setSearchFocused] = useState(false);
-  const internalRef = useRef<HTMLInputElement>(null);
-  const inputRef = searchInputRef ?? internalRef;
 
   const filteredTools = useMemo(
     () => searchLandingTools(query, categoryFilter),
@@ -69,16 +68,12 @@ export function ToolDirectory({ searchInputRef }: ToolDirectoryProps) {
     return LANDING_CATEGORIES.map((cat) => ({
       ...cat,
       tools: LANDING_TOOLS.filter((t) => t.category === cat.id),
-    }));
+    })).filter((cat) => cat.tools.length > 0);
   }, [categoryFilter, query]);
 
   const resultCount = filteredTools.length;
   const isFiltering = Boolean(query) || categoryFilter !== "all";
 
-  const clearSearch = () => {
-    setQuery("");
-    inputRef.current?.focus();
-  };
 
   return (
     <section id="tools" className="py-20 sm:py-24 bg-[var(--kp-surface)] relative">
@@ -86,7 +81,7 @@ export function ToolDirectory({ searchInputRef }: ToolDirectoryProps) {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal blur>
-          <div className="max-w-2xl mb-12">
+          <div className="mb-10 max-w-3xl text-left">
             <h2 className="kp-heading text-[var(--kp-text)] mb-3">
               Everything you need to work with PDFs
             </h2>
@@ -96,50 +91,37 @@ export function ToolDirectory({ searchInputRef }: ToolDirectoryProps) {
           </div>
         </Reveal>
 
-        {/* Search bar — sticky */}
-        <div className="sticky top-16 z-40 -mx-4 px-4 sm:mx-0 sm:px-0 py-4 mb-10 bg-[var(--kp-surface)]/95 backdrop-blur-md">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <div
-              className={cn(
-                "relative flex-1 max-w-lg transition-shadow duration-200 rounded-lg",
-                searchFocused && "shadow-[var(--kp-shadow-sm)]"
-              )}
-            >
-              <Search
-                className={cn(
-                  "absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none transition-colors duration-200",
-                  searchFocused ? "text-[var(--kp-accent)]" : "text-[var(--kp-text-muted)]"
-                )}
-                aria-hidden="true"
-              />
-              <input
-                ref={inputRef}
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onFocus={() => setSearchFocused(true)}
-                onBlur={() => setSearchFocused(false)}
-                placeholder="Search PDF tools…"
-                aria-label="Search PDF tools"
-                className="w-full pl-10 pr-16 py-2.5 text-sm border border-[var(--kp-border)] rounded-lg bg-[var(--kp-bg)] focus:outline-none focus:ring-2 focus:ring-[var(--kp-accent)]/25 focus:border-[var(--kp-accent)] transition-all duration-200"
-              />
-              {!query && !searchFocused && (
-                <kbd className="hidden sm:inline-flex absolute right-3 top-1/2 -translate-y-1/2 items-center px-1.5 py-0.5 text-[10px] font-mono text-[var(--kp-text-muted)] bg-[var(--kp-surface)] border border-[var(--kp-border)] rounded pointer-events-none">
-                  /
-                </kbd>
-              )}
-              {query && (
-                <button
-                  type="button"
-                  onClick={clearSearch}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 text-[var(--kp-text-muted)] hover:text-[var(--kp-text)] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kp-accent)]"
-                  aria-label="Clear search"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-            <p className="text-sm text-[var(--kp-text-muted)] shrink-0 tabular-nums">
+        <div className="mb-6 w-full max-w-3xl">
+          <div className="flex items-center gap-3 rounded-xl border border-[var(--kp-border)] bg-[var(--kp-bg)] px-4 py-3 shadow-[var(--kp-shadow-sm)] transition-colors focus-within:border-[var(--kp-accent)] focus-within:ring-2 focus-within:ring-[var(--kp-accent)]/15">
+            <Search
+              className="h-5 w-5 shrink-0 text-[var(--kp-text-muted)]"
+              aria-hidden="true"
+            />
+            <input
+              ref={searchInputRef}
+              type="search"
+              value={query}
+              onChange={(event) => onQueryChange(event.currentTarget.value)}
+              placeholder="What do you want to do with your PDF?"
+              aria-label="Search featured PDF tools"
+              className="min-w-0 flex-1 bg-transparent text-sm text-[var(--kp-text)] outline-none placeholder:text-[var(--kp-text-muted)] sm:text-base"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => onQueryChange("")}
+                aria-label="Clear search"
+                className="rounded-md p-1 text-[var(--kp-text-muted)] hover:bg-[var(--kp-surface)] hover:text-[var(--kp-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kp-accent)]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div className="sticky top-16 z-40 -mx-4 mb-10 bg-[var(--kp-surface)]/95 px-4 py-4 backdrop-blur-md sm:mx-0 sm:px-0">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="shrink-0 text-sm text-[var(--kp-text-muted)] tabular-nums">
               {isFiltering ? (
                 <>
                   <span className="font-medium text-[var(--kp-text)]">{resultCount}</span>{" "}
@@ -147,13 +129,20 @@ export function ToolDirectory({ searchInputRef }: ToolDirectoryProps) {
                 </>
               ) : (
                 <>
-                  <span className="font-medium text-[var(--kp-text)]">100</span> tools
+                  <span className="font-medium text-[var(--kp-text)]">{LANDING_TOOLS.length}</span>{" "}
+                  featured tools
                 </>
               )}
             </p>
+            <Link
+              href="/tools"
+              className="text-sm font-semibold text-[var(--kp-accent)] hover:underline"
+            >
+              View all tools →
+            </Link>
           </div>
 
-          <div className="flex flex-wrap gap-2 mt-3" role="group" aria-label="Filter by category">
+          <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
             {FILTER_OPTIONS.map((opt) => (
               <button
                 key={opt.id}
@@ -161,7 +150,7 @@ export function ToolDirectory({ searchInputRef }: ToolDirectoryProps) {
                 onClick={() => setCategoryFilter(opt.id)}
                 aria-pressed={categoryFilter === opt.id}
                 className={cn(
-                  "px-3 py-1.5 text-xs font-medium rounded-full border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kp-accent)]",
+                  "rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kp-accent)]",
                   categoryFilter === opt.id
                     ? "border-[var(--kp-accent)] bg-[var(--kp-accent-soft)] text-[var(--kp-accent)] shadow-[var(--kp-shadow-xs)]"
                     : "border-[var(--kp-border)] text-[var(--kp-text-muted)] hover:border-[var(--kp-border-hover)] hover:text-[var(--kp-text)]"
@@ -195,7 +184,7 @@ export function ToolDirectory({ searchInputRef }: ToolDirectoryProps) {
               <button
                 type="button"
                 onClick={() => {
-                  setQuery("");
+                  onQueryChange("");
                   setCategoryFilter("all");
                 }}
                 className="text-sm font-medium text-[var(--kp-accent)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--kp-accent)] rounded px-2 py-1"

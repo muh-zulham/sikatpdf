@@ -3,13 +3,15 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { tools } from "@/config/tools";
+import { LANDING_TOOLS } from "@/config/landing-tools";
 import { Reveal } from "./reveal";
 
 const FAQ_ITEMS = [
   {
     question: "Is SikatPDF free?",
     answer:
-      "Yes. SikatPDF is completely free. There is no subscription, no paywall, and no payment required to use any tool.",
+      `SikatPDF offers a useful free tier with no required account and no watermark. Advanced features and higher processing capacity are planned for Pro. Pro is coming soon.`,
   },
   {
     question: "Do I need to create an account?",
@@ -19,7 +21,7 @@ const FAQ_ITEMS = [
   {
     question: "Do I need to upload my PDFs?",
     answer:
-      "For supported browser-based tools, your files are processed locally in your browser. They are not uploaded to a SikatPDF server for those tools.",
+      "Tools that support browser-based processing handle your files locally on your device. Other tools may use different processing methods, so check the individual tool information.",
   },
   {
     question: "Does SikatPDF work on mobile?",
@@ -34,17 +36,17 @@ const FAQ_ITEMS = [
   {
     question: "What PDF tools are available?",
     answer:
-      "SikatPDF offers 100 PDF tools covering organization, page manipulation, conversion, editing, security, forms, enhancement, and reading. Several tools are available now, with more being added over time.",
+      `The homepage highlights ${LANDING_TOOLS.length} featured tools. The complete directory lists ${tools.length} tools across organization, conversion, editing, security, forms, enhancement, and reading. Some tools may have different availability statuses.`,
   },
   {
     question: "Are my files stored?",
     answer:
-      "For browser-based tools, files are processed on your device and are not stored on SikatPDF servers. We do not retain your documents after processing.",
+      "When a tool processes files locally in your browser, those files remain on your device. Other tools may use different processing methods; check the individual tool information.",
   },
   {
     question: "Is there a file-size limit?",
     answer:
-      "There is no server-side file size limit for browser-based tools since processing happens locally. Practical limits depend on your device's available memory.",
+      "There is no single file-size limit for every tool. For browser-based processing, practical limits depend on the tool and your device's available memory.",
   },
   {
     question: "Can I process multiple files?",

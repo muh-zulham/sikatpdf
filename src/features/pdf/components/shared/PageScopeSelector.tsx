@@ -34,7 +34,7 @@ export function PageScopeSelector({
   return (
     <div className="space-y-2.5">
       <fieldset>
-        <legend className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+        <legend className="text-xs font-semibold uppercase tracking-wider text-[var(--kp-text-secondary)] mb-1.5">
           Target Pages
         </legend>
         <div className="flex flex-wrap gap-1.5">
@@ -45,8 +45,8 @@ export function PageScopeSelector({
                 key={opt.value}
                 className={`inline-flex items-center px-2.5 py-1 text-xs font-medium rounded border cursor-pointer transition-all ${
                   isSelected
-                    ? "bg-slate-900 text-white font-semibold border-slate-900 shadow-2xs"
-                    : "bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50"
+                    ? "bg-[var(--kp-accent-soft)] text-[var(--kp-accent)] font-semibold border-[var(--kp-accent-border)] shadow-2xs"
+                    : "bg-[var(--kp-surface)] border-[var(--kp-border)] text-[var(--kp-text-secondary)] hover:border-[var(--kp-border-hover)] hover:bg-[var(--kp-bg-alt)]"
                 }`}
               >
                 <input
@@ -65,7 +65,7 @@ export function PageScopeSelector({
       </fieldset>
 
       {scope === "selected" && (
-        <p className="text-[11px] font-mono text-slate-500 bg-slate-50 border border-slate-200/60 px-2.5 py-1 rounded inline-block">
+        <p className="text-[11px] font-mono text-[var(--kp-text-secondary)] bg-[var(--kp-bg-alt)] border border-[var(--kp-border-subtle)] px-2.5 py-1 rounded inline-block">
           {selectedCount} of {pageCount} pages selected. Click thumbnails to select.
         </p>
       )}
@@ -81,7 +81,7 @@ export function PageScopeSelector({
             value={rangeInput}
             onChange={(e) => onRangeInputChange(e.target.value)}
             placeholder={`e.g. 1-3, 5, 8-10 (1-${pageCount})`}
-            className="w-full h-8 px-3 text-xs font-mono bg-white border border-slate-200 rounded focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 placeholder:text-slate-400 placeholder:font-sans"
+            className="w-full h-8 px-3 text-xs font-mono bg-[var(--kp-surface)] text-[var(--kp-text-primary)] border border-[var(--kp-border)] rounded focus:outline-none focus:ring-1 focus:ring-[var(--kp-accent)] focus:border-[var(--kp-accent)] placeholder:text-[var(--kp-text-muted)] placeholder:font-sans"
           />
         </div>
       )}

@@ -12,6 +12,8 @@ import {
 import { Loader2 } from "lucide-react";
 
 import { getToolLoader } from "./registry";
+import { useLanguage } from "@/i18n/language-provider";
+import type { Dictionary } from "@/i18n/config";
 
 /**
  * Mounts a tool's UI on the client only. Tools use browser APIs (canvas,
@@ -49,15 +51,17 @@ function useIsClient(): boolean {
   );
 }
 
-function Loading() {
+function Loading({ label }: { label: string }) {
   return (
     <div className="flex items-center justify-center py-16 text-slate-400">
-      <Loader2 className="w-5 h-5 animate-spin" aria-label="Loading tool" />
+      <Loader2 className="w-5 h-5 animate-spin" aria-label={label} />
     </div>
   );
 }
 
-class ToolErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+type ToolRendererMessages = Dictionary["common"]["toolRenderer"];
+
+class ToolErrorBoundary extends Component<{ children: ReactNode; messages: ToolRendererMessages }, { error: Error | null }> {
   state = { error: null as Error | null };
   static getDerivedStateFromError(error: Error) {
     return { error };
@@ -66,14 +70,14 @@ class ToolErrorBoundary extends Component<{ children: ReactNode }, { error: Erro
     if (this.state.error) {
       return (
         <div className="p-4 bg-red-50 border border-red-200 rounded-md text-sm text-red-700 space-y-2">
-          <p className="font-semibold">This tool failed to load.</p>
+          <p className="font-semibold">{this.props.messages.failed}</p>
           <p className="text-xs">{this.state.error.message}</p>
           <button
             type="button"
             onClick={() => window.location.reload()}
             className="text-xs font-semibold underline"
           >
-            Reload the page
+            {this.props.messages.reload}
           </button>
         </div>
       );
@@ -84,18 +88,20 @@ class ToolErrorBoundary extends Component<{ children: ReactNode }, { error: Erro
 
 export function ToolRenderer({ toolId, toolProps }: { toolId: string; toolProps?: ToolProps }) {
   const isClient = useIsClient();
+  const { dictionary } = useLanguage();
+  const messages = dictionary.common.toolRenderer;
 
   if (!getToolLoader(toolId)) {
     return (
       <div className="p-4 bg-slate-50 border border-slate-200 rounded-md text-center">
-        <p className="text-sm font-medium text-slate-700">This feature needs to be developed.</p>
+        <p className="text-sm font-medium text-slate-700">{messages.unavailable}</p>
       </div>
     );
   }
-  if (!isClient) return <Loading />;
+  if (!isClient) return <Loading label={messages.loading} />;
   return (
-    <ToolErrorBoundary>
-      <Suspense fallback={<Loading />}>
+    <ToolErrorBoundary messages={messages}>
+      <Suspense fallback={<Loading label={messages.loading} />}>
         <LoadedTool id={toolId} props={toolProps} />
       </Suspense>
     </ToolErrorBoundary>

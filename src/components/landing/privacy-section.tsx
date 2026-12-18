@@ -51,7 +51,7 @@ function FlowDiagram() {
 
 export function PrivacySection() {
   return (
-    <section id="privacy" className="py-20 sm:py-28 bg-(--kp-text) text-white relative overflow-hidden">
+    <section id="privacy" className="py-20 sm:py-28 bg-(--kp-contrast-bg) text-white relative overflow-hidden">
       <div className="absolute inset-0 opacity-[0.03] kp-dot-grid pointer-events-none" aria-hidden="true" />
       <div
         className="absolute -top-40 -right-40 w-80 h-80 rounded-full bg-(--kp-accent)/10 blur-3xl pointer-events-none"

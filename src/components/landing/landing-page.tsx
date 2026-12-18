@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useCallback, useEffect } from "react";
+import { useRef, useCallback, useEffect, useState } from "react";
 import { LandingHeader } from "./landing-header";
 import { LandingHero } from "./landing-hero";
 import { ToolDirectory } from "./tool-directory";
@@ -14,6 +14,7 @@ import { ScrollProgress } from "./scroll-progress";
 
 export function LandingPage() {
   const searchRef = useRef<HTMLInputElement>(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const focusSearch = useCallback(() => {
     searchRef.current?.focus();
@@ -40,7 +41,11 @@ export function LandingPage() {
       <LandingHeader onSearchFocus={focusSearch} />
       <main>
         <LandingHero />
-        <ToolDirectory searchInputRef={searchRef} />
+        <ToolDirectory
+          query={searchQuery}
+          onQueryChange={setSearchQuery}
+          searchInputRef={searchRef}
+        />
         <WhyKissPdf />
         <PrivacySection />
         <HowItWorks />

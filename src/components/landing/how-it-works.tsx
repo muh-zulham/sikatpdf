@@ -6,7 +6,7 @@ const STEPS = [
   {
     number: "01",
     title: "Choose a tool",
-    description: "Browse 100 PDF tools organized by category, or search for what you need.",
+    description: "Browse featured tools on the homepage or explore the complete tool directory.",
   },
   {
     number: "02",
@@ -16,7 +16,7 @@ const STEPS = [
   {
     number: "03",
     title: "Process and download",
-    description: "Process locally in your browser and download the result instantly.",
+    description: "Process your document and download the result. Processing methods vary by tool.",
   },
 ];
 
@@ -30,7 +30,7 @@ export function HowItWorks() {
           <div className="text-center max-w-2xl mx-auto mb-14">
                         <h2 className="kp-heading text-(--kp-text) mb-3">How it works</h2>
             <p className="text-(--kp-text-muted)">
-              Three steps. No account. No upload to our servers.
+              Three simple steps. No account required. Processing methods vary by tool.
             </p>
           </div>
         </Reveal>

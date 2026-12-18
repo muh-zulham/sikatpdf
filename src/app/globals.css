@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --background: #FAFAFA;
   --foreground: #181818;
 
@@ -12,6 +13,7 @@
   --kp-header-bg: #FFFFFF;
   --kp-surface: #FFFFFF;
   --kp-text: #181818;
+  --kp-contrast-bg: #181818;
   --kp-text-primary: #181818;
   --kp-text-secondary: #424242;
   --kp-text-muted: #686868;
@@ -50,6 +52,7 @@
 }
 
 html.dark {
+  color-scheme: dark;
   --background: #18181B;
   --foreground: #F4F4F5;
 
@@ -212,6 +215,15 @@ html {
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.08;
+}
+
+/* Landing hero headline */
+.kp-hero-title {
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  text-wrap: balance;
 }
 
 .kp-heading {
@@ -514,4 +526,55 @@ html {
 
 /* 4. Focus Ring: Ganti biru jadi merah (accent) */
 .dark *:focus-visible {
+}
+
+
+/* Docs dark theme compatibility */
+html.dark .docs-theme {
+  background-color: var(--kp-bg);
+  color: var(--kp-text-primary);
+}
+
+html.dark .docs-theme [class*="bg-white"] {
+  background-color: var(--kp-surface);
+}
+
+html.dark .docs-theme [class*="bg-slate-50"] {
+  background-color: var(--kp-bg-alt);
+}
+
+html.dark .docs-theme [class*="bg-slate-100"] {
+  background-color: var(--kp-surface);
+}
+
+html.dark .docs-theme [class*="bg-slate-200"] {
+  background-color: var(--kp-border);
+}
+
+html.dark .docs-theme [class*="border-slate-100"],
+html.dark .docs-theme [class*="border-slate-200"],
+html.dark .docs-theme [class*="border-slate-300"] {
+  border-color: var(--kp-border);
+}
+
+html.dark .docs-theme [class*="text-slate-900"] {
+  color: var(--kp-text-primary);
+}
+
+html.dark .docs-theme [class*="text-slate-800"],
+html.dark .docs-theme [class*="text-slate-700"],
+html.dark .docs-theme [class*="text-slate-600"] {
+  color: var(--kp-text-secondary);
+}
+
+html.dark .docs-theme [class*="text-slate-500"] {
+  color: var(--kp-text-muted);
+}
+
+html.dark .docs-theme [class*="hover:bg-slate-50"]:hover {
+  background-color: var(--kp-bg-alt);
+}
+
+html.dark .docs-theme [class*="hover:bg-slate-100"]:hover {
+  background-color: var(--kp-surface);
 }

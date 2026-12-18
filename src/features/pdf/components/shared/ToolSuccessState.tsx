@@ -19,12 +19,12 @@ export function ToolSuccessState({
 }: ToolSuccessStateProps) {
   return (
     <div className="flex flex-col items-center justify-center py-12 px-4 text-center max-w-lg mx-auto">
-      <div className="p-3 bg-emerald-50 border border-emerald-200/80 rounded-md text-emerald-600 mb-4 shadow-2xs">
+      <div className="p-3 bg-[var(--kp-success-soft)] border border-[var(--kp-success)] rounded-md text-[var(--kp-success)] mb-4 shadow-2xs">
         <CheckCircle2 className="w-6 h-6" />
       </div>
 
-      <h3 className="text-base font-bold text-slate-900 mb-1">{title}</h3>
-      {description && <p className="text-xs text-slate-500 mb-5">{description}</p>}
+      <h3 className="text-base font-bold text-[var(--kp-text-primary)] mb-1">{title}</h3>
+      {description && <p className="text-xs text-[var(--kp-text-secondary)] mb-5">{description}</p>}
 
       {children}
 
@@ -32,7 +32,7 @@ export function ToolSuccessState({
         <button
           type="button"
           onClick={primaryAction.onClick}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-md transition-all shadow-2xs hover:shadow-xs active:translate-y-0.5"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2 bg-[var(--kp-accent)] hover:bg-[var(--kp-accent-hover)] text-white text-xs font-semibold rounded-md transition-all shadow-2xs hover:shadow-xs active:translate-y-0.5"
         >
           <Download size={14} />
           <span>{primaryAction.label}</span>
@@ -42,9 +42,9 @@ export function ToolSuccessState({
           <button
             type="button"
             onClick={secondaryAction.onClick}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-md transition-colors shadow-2xs"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[var(--kp-surface)] border border-[var(--kp-border)] hover:bg-[var(--kp-bg-alt)] text-[var(--kp-text-secondary)] text-xs font-medium rounded-md transition-colors shadow-2xs"
           >
-            <RotateCcw size={13} className="text-slate-400" />
+            <RotateCcw size={13} className="text-[var(--kp-text-muted)]" />
             <span>{secondaryAction.label}</span>
           </button>
         )}

@@ -1,10 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const FOOTER_LINKS = {
   Documentation: [
     { label: "Docs Hub", href: "/docs" },
     { label: "Getting Started", href: "/docs/getting-started" },
-    { label: "100 Tools Spec", href: "/docs/tools" },
+    { label: "Tool Catalog", href: "/docs/tools" },
     { label: "Architecture", href: "/docs/architecture" },
     { label: "Contributing", href: "/docs/contributing" },
     { label: "Privacy Policy", href: "/docs/privacy" },
@@ -44,18 +45,22 @@ const FOOTER_LINKS = {
 
 export function LandingFooter() {
   return (
-    <footer className="bg-[var(--kp-text)] text-white">
+    <footer className="bg-[var(--kp-contrast-bg)] text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-2 md:grid-cols-6 gap-8 mb-12">
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-2.5 mb-4">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--kp-accent)] text-white text-sm font-bold">
-                K
-              </span>
+              <Image
+                src="/sikatpdf-icon-transparent-4k.png"
+                alt="SikatPDF"
+                width={36}
+                height={36}
+                className="h-8 w-8 shrink-0 object-contain"
+              />
               <span className="text-lg font-semibold">SikatPDF</span>
             </Link>
             <p className="text-sm text-white/60 leading-relaxed max-w-xs">
-              Simple PDF tools that work in your browser. 100% Client-Side Engine.
+              Practical PDF tools for everyday document tasks. Processing methods vary by tool.
             </p>
           </div>
 

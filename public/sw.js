@@ -1,6 +1,6 @@
 
-const CACHE_NAME = 'sikatpdf-v1';
-const ASSETS_TO_CACHE = ['/', '/manifest.json', '/logo.png'];
+const CACHE_NAME = 'sikatpdf-v2';
+const ASSETS_TO_CACHE = ['/manifest.json', '/logo.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -23,17 +23,34 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const request = event.request;
+
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isStaticAsset =
+    url.pathname.startsWith('/_next/static/') ||
+    url.pathname === '/manifest.json' ||
+    url.pathname === '/logo.png';
+
+  if (!isStaticAsset) return;
+
   event.respondWith(
-    caches.match(event.request).then((response) => {
-      return response || fetch(event.request).then((fetchRes) => {
-        return caches.open(CACHE_NAME).then((cache) => {
-          if (event.request.url.startsWith('http')) {
-            cache.put(event.request, fetchRes.clone());
-          }
-          return fetchRes;
-        });
+    caches.match(request).then((cachedResponse) => {
+      if (cachedResponse) return cachedResponse;
+
+      return fetch(request).then((response) => {
+        if (response.ok && response.type === 'basic') {
+          return caches.open(CACHE_NAME).then((cache) => {
+            cache.put(request, response.clone());
+            return response;
+          });
+        }
+
+        return response;
       });
-    }).catch(() => caches.match('/'))
+    })
   );
 });

@@ -1,6 +1,6 @@
 "use client";
 
-import { Upload, FileUp } from "lucide-react";
+import { FileUp } from "lucide-react";
 
 interface PdfUploadAreaProps {
   onFileSelect: (file: File) => void;
